@@ -1,6 +1,6 @@
 # Hand Gesture Recognition with CNNs
 
-**Student:** Kaushik Reddy Ragalla  
+**Student:** Kaushik Reddy Regalla  
 **Project:** #54 — Biometric and Human-Centered Recognition  
 **Course:** Machine Learning — Phase 2 Project  
 
