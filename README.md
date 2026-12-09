@@ -10,11 +10,11 @@
 
 This project implements a complete CNN-based pipeline to classify **10 hand gestures** captured with a Leap Motion infrared camera. Three models are trained and compared:
 
-| Model | Test Accuracy | Type |
-|-------|-------------|------|
-| Custom CNN | 99.90% | Trained from scratch |
-| MobileNetV2 | 99.93% | Transfer learning + fine-tuning |
-| VGG16 | 99.97% | Transfer learning |
+| Model | Test Accuracy | Errors (of 3,000) | Parameters | Type |
+|-------|-------------|------|------|------|
+| Custom CNN | 94.00% | 180 | 1,243,882 | Trained from scratch |
+| MobileNetV2 | **99.93%** | 2 | 2,588,490 | Transfer learning + fine-tuning (top 30 layers) |
+| VGG16 | **99.93%** | 2 | 14,848,586 | Transfer learning (frozen backbone) |
 
 ---
 
@@ -74,7 +74,7 @@ Hand_gesture_recognition/
 | 03 — Custom CNN | 4-block CNN architecture, BatchNorm, Dropout, training curves, test accuracy |
 | 04 — Transfer Learning | MobileNetV2 (head training + fine-tuning top 30 layers) and VGG16 comparison |
 | 05 — Model Evaluation | Confusion matrices, classification reports, ROC curves, model comparison table |
-| 06 — Grad-CAM | SmoothGrad saliency maps, error analysis, misclassified examples |
+| 06 — Explainability | SmoothGrad saliency maps, error analysis, misclassified examples |
 
 ---
 
@@ -104,7 +104,7 @@ For notebooks 05–06, also attach notebook 04 output:
 3. **Split** — Stratified 70% train / 15% validation / 15% test
 4. **Augmentation** — Rotation ±15°, shift ±10%, zoom ±10%, horizontal flip (training only)
 5. **Custom CNN** — 4 conv blocks (32→64→128→256 filters), BatchNorm, Dropout, GAP, Dense
-6. **Transfer learning** — MobileNetV2 & VGG16; Phase 1: frozen base; Phase 2: fine-tune top 30 layers
+6. **Transfer learning** — MobileNetV2: Phase 1 frozen base, Phase 2 fine-tune top 30 layers; VGG16: frozen base with a trained classification head
 7. **Evaluation** — Accuracy, confusion matrix, classification report, ROC/AUC
 8. **Interpretability** — SmoothGrad saliency maps on MobileNetV2
 
@@ -112,10 +112,11 @@ For notebooks 05–06, also attach notebook 04 output:
 
 ## Key Results
 
-- **Best model:** VGG16 with **99.97% test accuracy**
+- **Best models:** MobileNetV2 and VGG16, both **99.93% test accuracy** (vs. 94.00% for the custom CNN: 180 → 2 errors, an 86-fold reduction)
+- **Recommended for deployment:** MobileNetV2: same accuracy as VGG16 with 5.7× fewer parameters (2.6M vs. 14.8M)
 - **ROC AUC:** 1.000 for all 10 classes (MobileNetV2)
 - **Error rate:** Only 2 misclassifications out of 3,000 test images (MobileNetV2)
-- **Most confused gestures:** `04_fist_moved` ↔ `09_c` (visually similar hand positions)
+- **Most confused gestures:** `04_fist_moved` ↔ `09_c` (visually similar hand positions); both errors had low confidence (59.1% and 62.2%), so a confidence threshold can flag them for human review
 
 ---
 
