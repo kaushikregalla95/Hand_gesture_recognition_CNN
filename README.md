@@ -40,7 +40,7 @@ This project implements a complete CNN-based pipeline to classify **10 hand gest
 ## Repository Structure
 
 ```
-Hand_gesture_recognition/
+Hand_gesture_recognition_CNN/
 ├── README.md
 ├── notebook/
 │   ├── 01-setup-exploratory-data-analysis.ipynb
@@ -48,19 +48,22 @@ Hand_gesture_recognition/
 │   ├── 03-custom-cnn-model.ipynb
 │   ├── 04-transfer-learning-mobilenetv2-vgg16.ipynb
 │   ├── 05-model-evaluation.ipynb
-│   └── 06-grad-cam-error-analysis.ipynb
-└── figures/
-    ├── sample_images.png
-    ├── class_distribution.png
-    ├── training_curves_cnn.png
-    ├── training_curves_mobilenet.png
-    ├── training_curves_vgg16.png
-    ├── confusion_matrix_cnn.png
-    ├── confusion_matrix_mobilenet.png
-    ├── confusion_matrix_vgg16.png
-    ├── roc_curves.png
-    ├── gradcam_examples.png
-    └── misclassified_examples.png
+│   └── 06-smoothgrad-error-analysis.ipynb
+├── figures/
+│   ├── class_distribution.png
+│   ├── sample_images.png
+│   ├── augmentation_examples.png
+│   ├── training_curves_cnn.png
+│   ├── training_curves_mobilenet.png
+│   ├── training_curves_vgg16.png
+│   ├── confusion_matrix_cnn.png
+│   ├── confusion_matrix_mobilenet.png
+│   ├── confusion_matrix_vgg16.png
+│   ├── roc_curves.png
+│   ├── smoothgrad_saliency_maps.png
+│   ├── misclassified_examples.png
+│   └── model_comparison.csv
+└── images.zip          # original archive of the same figures
 ```
 
 ---
@@ -74,7 +77,7 @@ Hand_gesture_recognition/
 | 03 — Custom CNN | 4-block CNN architecture, BatchNorm, Dropout, training curves, test accuracy |
 | 04 — Transfer Learning | MobileNetV2 (head training + fine-tuning top 30 layers) and VGG16 comparison |
 | 05 — Model Evaluation | Confusion matrices, classification reports, ROC curves, model comparison table |
-| 06 — Explainability | SmoothGrad saliency maps, error analysis, misclassified examples |
+| 06 — SmoothGrad & Error Analysis | SmoothGrad saliency maps (n = 20 noisy samples), error analysis, misclassified examples |
 
 ---
 
@@ -118,6 +121,21 @@ For notebooks 05–06, also attach notebook 04 output:
 - **Error rate:** Only 2 misclassifications out of 3,000 test images (MobileNetV2)
 - **Most confused gestures:** `04_fist_moved` ↔ `09_c` (visually similar hand positions); both errors had low confidence (59.1% and 62.2%), so a confidence threshold can flag them for human review
 
+
+### Figures
+
+| Confusion matrix (MobileNetV2) | ROC curves (MobileNetV2) |
+|---|---|
+| ![Confusion matrix MobileNetV2](figures/confusion_matrix_mobilenet.png) | ![ROC curves](figures/roc_curves.png) |
+
+**SmoothGrad saliency maps:** the model attends to hand contours and finger positions, not the background.
+
+![SmoothGrad saliency maps](figures/smoothgrad_saliency_maps.png)
+
+**The only two errors:** both `04_fist_moved` images predicted as `09_c`, at low confidence.
+
+![Misclassified examples](figures/misclassified_examples.png)
+
 ---
 
 ## Requirements
@@ -131,6 +149,12 @@ seaborn>=0.12
 pandas>=1.5
 numpy>=1.23
 ```
+
+---
+
+## Paper
+
+This repository accompanies the paper *An Explainable Transfer-Learning Framework for Hand Gesture Recognition Using Near-Infrared CNN-Based Classification* by Kaushik Reddy Regalla and Raja Hashim Ali (University of Europe for Applied Sciences). A link will be added here once it is published.
 
 ---
 
