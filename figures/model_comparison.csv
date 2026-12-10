@@ -1,0 +1,4 @@
+Model,Test Accuracy,Parameters,Input Size,Pretrained
+Custom CNN,94.00%,"1,243,882",128x128x1,No
+MobileNetV2,99.93%,"2,588,490",128x128x3,ImageNet
+VGG16,99.93%,"14,848,586",128x128x3,ImageNet
